@@ -1,0 +1,58 @@
+/* ==========================================================================
+   THE LYS CHRONICLE — Print Stylesheet
+   Press Ctrl+P / Cmd+P to export a clean, ink-friendly broadsheet resume.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1013 !important;
+    font-size: 10.5pt;
+  }
+
+  .paper-grain,
+  .grid-inspector,
+  .masthead-utility-bar,
+  .nav-strip,
+  .filter-tabs,
+  .telegraph-form-card,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .broadsheet-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .broadsheet-page::before,
+  .broadsheet-page::after {
+    display: none !important;
+  }
+
+  section,
+  article,
+  .ledger-group,
+  .chronicle-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #555;
+  }
+}

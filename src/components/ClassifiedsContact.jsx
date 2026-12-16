@@ -1,0 +1,211 @@
+import { useState } from 'react';
+import { PROFILE_CONFIG } from '../data/edition';
+
+export default function ClassifiedsContact({ edition }) {
+  const { contactSection } = edition;
+  const [copied, setCopied] = useState(false);
+  const [dispatched, setDispatched] = useState(false);
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE_CONFIG.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormState((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setDispatched(true);
+    setFormState({ name: '', email: '', subject: '', message: '' });
+  };
+
+  return (
+    <section className="broadsheet-section" id="telegraph" aria-labelledby="telegraph-heading">
+      <div className="section-header">
+        <div className="section-header-left">
+          <span className="section-kicker">{contactSection.kicker}</span>
+          <h2 className="section-title" id="telegraph-heading">
+            {contactSection.title}
+          </h2>
+        </div>
+        <span className="section-folio">{contactSection.folio}</span>
+      </div>
+
+      <div className="classifieds-grid">
+        {/* Left Column: Vintage Classified Ads & Directory */}
+        <div className="classifieds-column">
+          <div className="classified-ad is-coupon">
+            <span className="coupon-scissors" aria-hidden="true">
+              ✂
+            </span>
+            <h3 className="classified-ad-header">❦ {contactSection.adTitle} ❦</h3>
+            <p>{contactSection.adBody}</p>
+            <ul className="chronicle-points" style={{ marginBottom: 0 }}>
+              {contactSection.adServices.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="classified-ad" style={{ background: 'var(--paper-elevated)' }}>
+            <h3 className="classified-ad-header">{contactSection.directoryTitle}</h3>
+            <ul className="directory-links">
+              <li>
+                <span>EMAIL</span>
+                <a href={`mailto:${PROFILE_CONFIG.email}`}>{PROFILE_CONFIG.email}</a>
+              </li>
+              <li>
+                <span>PHONE</span>
+                <a href={`tel:${PROFILE_CONFIG.phoneHref}`}>{PROFILE_CONFIG.phoneDisplay}</a>
+              </li>
+              <li>
+                <span>GITHUB</span>
+                <a href={PROFILE_CONFIG.githubUrl} target="_blank" rel="noreferrer">
+                  {PROFILE_CONFIG.githubHandle} ↗
+                </a>
+              </li>
+              <li>
+                <span>GITHUB (ARCHIVE)</span>
+                <a href={PROFILE_CONFIG.githubArchiveUrl} target="_blank" rel="noreferrer">
+                  {PROFILE_CONFIG.githubArchiveHandle} ↗
+                </a>
+              </li>
+              <li>
+                <span>LINKEDIN</span>
+                <a href={PROFILE_CONFIG.linkedinUrl} target="_blank" rel="noreferrer">
+                  {PROFILE_CONFIG.linkedinHandle} ↗
+                </a>
+              </li>
+              <li>
+                <span>FACEBOOK</span>
+                <a href={PROFILE_CONFIG.facebookUrl} target="_blank" rel="noreferrer">
+                  {PROFILE_CONFIG.facebookHandle} ↗
+                </a>
+              </li>
+              <li>
+                <span>LOCATION</span>
+                <span>
+                  {edition.langLabel === 'Tiếng Việt'
+                    ? PROFILE_CONFIG.locationVi
+                    : PROFILE_CONFIG.locationEn}
+                </span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="btn-outline copy-email-btn no-print"
+              onClick={handleCopyEmail}
+            >
+              {copied ? contactSection.copiedEmail : `⎘ ${contactSection.copyEmail}`}
+            </button>
+          </div>
+        </div>
+
+        {/* Right Column: Interactive Telegraph Dispatch Form */}
+        <div className="telegraph-form-card">
+          <div className="telegraph-header">
+            <h3 className="telegraph-title">{contactSection.telegraphTitle}</h3>
+            <span className="telegraph-code">{contactSection.telegraphCode}</span>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-grid">
+              <div className="field">
+                <label htmlFor="wire-name">{contactSection.nameLabel}</label>
+                <input
+                  id="wire-name"
+                  name="name"
+                  type="text"
+                  required
+                  value={formState.name}
+                  onChange={handleChange}
+                  placeholder={contactSection.namePlaceholder}
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="wire-email">{contactSection.emailLabel}</label>
+                <input
+                  id="wire-email"
+                  name="email"
+                  type="email"
+                  required
+                  value={formState.email}
+                  onChange={handleChange}
+                  placeholder={contactSection.emailPlaceholder}
+                />
+              </div>
+
+              <div className="field is-full">
+                <label htmlFor="wire-subject">{contactSection.subjectLabel}</label>
+                <input
+                  id="wire-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  value={formState.subject}
+                  onChange={handleChange}
+                  placeholder={contactSection.subjectPlaceholder}
+                />
+              </div>
+
+              <div className="field is-full">
+                <label htmlFor="wire-message">{contactSection.messageLabel}</label>
+                <textarea
+                  id="wire-message"
+                  name="message"
+                  rows={4}
+                  required
+                  value={formState.message}
+                  onChange={handleChange}
+                  placeholder={contactSection.messagePlaceholder}
+                />
+              </div>
+            </div>
+
+            <div className="telegraph-footer">
+              <button type="submit" className="btn-ink">
+                ✦ {contactSection.submitBtn}
+              </button>
+
+              {dispatched && (
+                <span className="stamp-seal" role="status" aria-live="polite">
+                  ★ {contactSection.sentStamp}
+                </span>
+              )}
+            </div>
+
+            {dispatched && (
+              <p
+                style={{
+                  margin: '0.75rem 0 0',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                {contactSection.sentNote}{' '}
+                <a href={`mailto:${PROFILE_CONFIG.email}`}>{PROFILE_CONFIG.email}</a>.
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
