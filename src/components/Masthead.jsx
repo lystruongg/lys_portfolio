@@ -9,6 +9,7 @@ export default function Masthead({
   onTogglePressMode,
   showGrid,
   onToggleGrid,
+  onOpenResume,
 }) {
   const { utility, masthead, nav, ticker } = edition;
 
@@ -49,8 +50,8 @@ export default function Masthead({
           <button
             type="button"
             className="press-btn"
-            onClick={() => window.print()}
-            title="Print broadsheet resume"
+            onClick={() => onOpenResume('general')}
+            title="Open 1-page CV Press Studio (PDF / PNG)"
           >
             ⎙ {utility.printBtn}
           </button>
@@ -70,7 +71,13 @@ export default function Masthead({
       <div className="masthead-banner">
         <aside className="masthead-ear" aria-label={masthead.leftEarLabel}>
           <div className="ear-label">{masthead.leftEarLabel}</div>
-          <div className="ear-text">{masthead.leftEarText}</div>
+          <div className="ear-text">
+            {masthead.leftEarLines.map((line) => (
+              <span className="ear-line" key={line}>
+                {line}
+              </span>
+            ))}
+          </div>
         </aside>
 
         <div className="masthead-titleplate">
@@ -168,7 +175,13 @@ export default function Masthead({
 
         <aside className="masthead-ear" aria-label={masthead.rightEarLabel}>
           <div className="ear-label">{masthead.rightEarLabel}</div>
-          <div className="ear-text">{masthead.rightEarText}</div>
+          <div className="ear-text">
+            {masthead.rightEarLines.map((line) => (
+              <span className="ear-line" key={line}>
+                {line}
+              </span>
+            ))}
+          </div>
         </aside>
       </div>
 

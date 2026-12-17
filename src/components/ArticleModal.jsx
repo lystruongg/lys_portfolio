@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 export default function ArticleModal({ project, modalCopy, onClose }) {
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
 
   if (!project) return null;
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop"
       role="dialog"
@@ -118,6 +119,7 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
           </a>
         </div>
       </article>
-    </div>
+    </div>,
+    document.body
   );
 }

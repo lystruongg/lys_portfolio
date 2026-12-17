@@ -1,4 +1,4 @@
-export default function FrontPageHero({ edition }) {
+export default function FrontPageHero({ edition, onOpenResume }) {
   const { hero, sidebar } = edition;
 
   return (
@@ -45,6 +45,13 @@ export default function FrontPageHero({ edition }) {
           <a className="btn-ink" href="#selected-works">
             ☞ {hero.primaryCta}
           </a>
+          <button
+            type="button"
+            className="btn-outline"
+            onClick={() => onOpenResume('general')}
+          >
+            ⎙ {edition.langLabel === 'Tiếng Việt' ? 'Tải CV (PDF / PNG)' : 'Download CV (PDF / PNG)'}
+          </button>
           <a className="btn-outline" href="#telegraph">
             ✉ {hero.secondaryCta}
           </a>

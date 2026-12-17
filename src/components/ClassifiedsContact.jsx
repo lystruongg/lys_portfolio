@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { PROFILE_CONFIG } from '../data/edition';
 
-export default function ClassifiedsContact({ edition }) {
+export default function ClassifiedsContact({ edition, onOpenResume }) {
   const { contactSection } = edition;
+  const isVi = edition.langLabel === 'Tiếng Việt';
   const [copied, setCopied] = useState(false);
   const [dispatched, setDispatched] = useState(false);
   const [formState, setFormState] = useState({
@@ -54,11 +55,49 @@ export default function ClassifiedsContact({ edition }) {
             </span>
             <h3 className="classified-ad-header">❦ {contactSection.adTitle} ❦</h3>
             <p>{contactSection.adBody}</p>
-            <ul className="chronicle-points" style={{ marginBottom: 0 }}>
+            <ul className="chronicle-points" style={{ marginBottom: '0.85rem' }}>
               {contactSection.adServices.map((service) => (
                 <li key={service}>{service}</li>
               ))}
             </ul>
+            <div className="no-print" style={{ borderTop: '1px dotted var(--rule-medium)', paddingTop: '0.65rem' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.66rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.09em',
+                  textTransform: 'uppercase',
+                  color: 'var(--paper-rose-deep)',
+                  marginBottom: '0.45rem',
+                }}
+              >
+                ⎙ {isVi ? 'Tải nhanh CV 1 trang A4 (PDF / PNG):' : 'Quick 1-Page A4 CV Download (PDF / PNG):'}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                <button
+                  type="button"
+                  className="press-btn"
+                  onClick={() => onOpenResume('general')}
+                >
+                  {isVi ? 'CV Chung (IT)' : 'General IT'}
+                </button>
+                <button
+                  type="button"
+                  className="press-btn"
+                  onClick={() => onOpenResume('ba')}
+                >
+                  Business Analyst
+                </button>
+                <button
+                  type="button"
+                  className="press-btn"
+                  onClick={() => onOpenResume('frontend')}
+                >
+                  Frontend &amp; UI/UX
+                </button>
+              </div>
+            </div>
           </div>
 
           <div className="classified-ad" style={{ background: 'var(--paper-elevated)' }}>

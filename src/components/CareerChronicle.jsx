@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { PROFILE_CONFIG } from '../data/edition';
+import PdfViewerModal from './PdfViewerModal';
 
 export default function CareerChronicle({ edition }) {
   const { chronicleSection } = edition;
+  const { achievements } = chronicleSection;
+  const isVi = edition.langLabel === 'Tiếng Việt';
+  const [activePdf, setActivePdf] = useState(null);
 
   return (
     <section className="broadsheet-section" id="career-chronicle" aria-labelledby="chronicle-heading">
@@ -15,8 +20,8 @@ export default function CareerChronicle({ edition }) {
         <span className="section-folio">{chronicleSection.folio}</span>
       </div>
 
+      {/* Top Row: Career Timeline + Core Values & Personal Note */}
       <div className="chronicle-layout">
-        {/* Main Career & Education Feed */}
         <div className="chronicle-feed">
           {chronicleSection.entries.map((entry) => (
             <article className="chronicle-item" key={`${entry.period}-${entry.role}`}>
@@ -34,7 +39,6 @@ export default function CareerChronicle({ edition }) {
           ))}
         </div>
 
-        {/* Aside: Core Values, Coursera Certificates & Personal Note */}
         <aside className="chronicle-aside">
           <div className="manifesto-box">
             <h3 className="sidebar-heading">
@@ -51,33 +55,6 @@ export default function CareerChronicle({ edition }) {
             </ol>
           </div>
 
-          <div className="sidebar-box is-framed">
-            <h3 className="sidebar-heading">
-              <span>{chronicleSection.certificatesTitle}</span>
-              <span style={{ color: 'var(--paper-rose-deep)' }}>[{chronicleSection.certificatesCode}]</span>
-            </h3>
-            <ul className="chronicle-points" style={{ marginBottom: '0.75rem', fontSize: '0.88rem' }}>
-              {chronicleSection.certificates.map((cert) => (
-                <li key={cert}>{cert}</li>
-              ))}
-            </ul>
-            <a
-              href={PROFILE_CONFIG.certificatesUrl}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
-                fontWeight: 600,
-                letterSpacing: '0.07em',
-                textTransform: 'uppercase',
-                color: 'var(--paper-rose-deep)',
-              }}
-            >
-              {chronicleSection.certificatesLinkLabel}
-            </a>
-          </div>
-
           <div className="sidebar-box">
             <h3 className="sidebar-heading">
               <span>{chronicleSection.educationTitle}</span>
@@ -89,6 +66,94 @@ export default function CareerChronicle({ edition }) {
           </div>
         </aside>
       </div>
+
+      {/* Bottom Row: Strictly Separated Achievements (with 2 PDFs) & Coursera Certificates */}
+      <div className="honors-certs-grid">
+        {/* Box 1: Achievements & Official Academic PDFs */}
+        <div className="sidebar-box is-framed honors-panel">
+          <h3 className="sidebar-heading">
+            <span>★ {achievements.title}</span>
+            <span style={{ color: 'var(--paper-rose-deep)' }}>[{achievements.code}]</span>
+          </h3>
+
+          <div className="award-callout">
+            <div className="award-callout-title">{achievements.awardTitle}</div>
+            <div className="award-callout-sub">{achievements.awardSub}</div>
+          </div>
+
+          <div className="score-chips-grid">
+            {achievements.highlights.map((item) => (
+              <div className="score-chip" key={item.name}>
+                <span className="score-chip-name">{item.name}</span>
+                <span className="score-chip-val">{item.score}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="pdf-attachment-list no-print">
+            {achievements.pdfs.map((pdf) => (
+              <div className="pdf-attachment-card" key={pdf.id}>
+                <div className="pdf-attachment-info">
+                  <div className="pdf-attachment-title">📄 {pdf.title}</div>
+                  <div className="pdf-attachment-meta">{pdf.meta}</div>
+                </div>
+                <div className="pdf-attachment-actions">
+                  <button
+                    type="button"
+                    className="press-btn is-active"
+                    onClick={() => setActivePdf(pdf)}
+                  >
+                    {achievements.viewPdfLabel}
+                  </button>
+                  <a
+                    className="press-btn"
+                    href={pdf.url}
+                    download={pdf.filename}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    {achievements.downloadPdfLabel}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Box 2: Coursera Certificates (Dedicated Separate Box) */}
+        <div className="sidebar-box certs-panel">
+          <h3 className="sidebar-heading">
+            <span>❦ {chronicleSection.certificatesTitle}</span>
+            <span style={{ color: 'var(--paper-rose-deep)' }}>[{chronicleSection.certificatesCode}]</span>
+          </h3>
+
+          <ul className="certs-editorial-list">
+            {chronicleSection.certificates.map((cert, idx) => (
+              <li key={cert}>
+                <span className="cert-index">0{idx + 1}</span>
+                <span>{cert}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{ marginTop: 'auto', paddingTop: '0.9rem', borderTop: '1px dotted var(--rule-medium)' }}>
+            <a
+              className="btn-outline"
+              href={PROFILE_CONFIG.certificatesUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ width: '100%', justifyContent: 'center' }}
+            >
+              {chronicleSection.certificatesLinkLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <PdfViewerModal
+        doc={activePdf}
+        isVi={isVi}
+        onClose={() => setActivePdf(null)}
+      />
     </section>
   );
 }

@@ -7,6 +7,7 @@ import SkillsLedger from './components/SkillsLedger';
 import CareerChronicle from './components/CareerChronicle';
 import ClassifiedsContact from './components/ClassifiedsContact';
 import ArticleModal from './components/ArticleModal';
+import ResumeStudioModal from './components/ResumeStudioModal';
 import GridInspectorOverlay from './components/GridInspectorOverlay';
 import ReadingProgress from './components/ReadingProgress';
 import ColophonFooter from './components/ColophonFooter';
@@ -24,6 +25,11 @@ export default function App() {
   const [pressMode, setPressMode] = useState('morning');
   const [showGrid, setShowGrid] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [resumeStudio, setResumeStudio] = useState({ open: false, role: 'general' });
+
+  const openResumeStudio = (role = 'general') => {
+    setResumeStudio({ open: true, role });
+  };
 
   const edition = EDITIONS[lang];
   const selectedProject =
@@ -78,9 +84,10 @@ export default function App() {
             }
             showGrid={showGrid}
             onToggleGrid={() => setShowGrid((prev) => !prev)}
+            onOpenResume={openResumeStudio}
           />
 
-          <FrontPageHero edition={edition} />
+          <FrontPageHero edition={edition} onOpenResume={openResumeStudio} />
 
           <div className="broadsheet-fold" aria-hidden="true" />
 
@@ -106,7 +113,7 @@ export default function App() {
           <FleuronDivider />
 
           <div className="reveal-press">
-            <ClassifiedsContact edition={edition} />
+            <ClassifiedsContact edition={edition} onOpenResume={openResumeStudio} />
           </div>
 
           <ColophonFooter edition={edition} />
@@ -118,6 +125,15 @@ export default function App() {
         modalCopy={edition.modal}
         onClose={() => setSelectedProjectId(null)}
       />
+
+      {resumeStudio.open && (
+        <ResumeStudioModal
+          key={`${resumeStudio.role}-${lang}`}
+          initialLang={lang}
+          initialRole={resumeStudio.role}
+          onClose={() => setResumeStudio((prev) => ({ ...prev, open: false }))}
+        />
+      )}
     </>
   );
 }

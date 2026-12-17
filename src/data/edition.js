@@ -5,6 +5,8 @@
  * Data synced from CVs + GitHub (lystruongg active, lystruong archive, SEP490 Capstone)
  */
 
+import { protectTypographyTree } from '../utils/typography';
+
 export const PROFILE_CONFIG = {
   fullName: 'Trương Thị Kim Lý',
   author: 'Lys (Roxanne)',
@@ -32,7 +34,7 @@ export const PROFILE_CONFIG = {
   foundedYear: 'BORN 06·02·2004',
 };
 
-export const EDITIONS = {
+const RAW_EDITIONS = {
   vi: {
     langLabel: 'Tiếng Việt',
     utility: {
@@ -49,9 +51,9 @@ export const EDITIONS = {
       wordmark: 'The Lys Chronicle',
       motto: '“Hiểu đúng bài toán nghiệp vụ, chăm chút từng điểm chạm giao diện.”',
       leftEarLabel: 'Trạng Thái Ứng Tuyển',
-      leftEarText: 'Sẵn sàng cho vị trí Intern / Full-time tại TP.HCM',
+      leftEarLines: ['Intern / Full-time', 'tại TP. Hồ Chí Minh'],
       rightEarLabel: 'Bút Danh Biên Tập',
-      rightEarText: 'Trương Thị Kim Lý • Lys / Roxanne',
+      rightEarLines: ['Trương Thị Kim Lý', 'Lys · Roxanne'],
       datelineLeft: 'THỦ ĐỨC, TP. HỒ CHÍ MINH — ẤN BẢN HỒ SƠ 2026',
       datelineCenter: 'ẤN BẢN PASTEL ROSE • FPT UNIVERSITY SE',
       datelineRight: 'BA CHÚC, AN GIANG → SAIGON • AQUARIUS',
@@ -66,10 +68,11 @@ export const EDITIONS = {
     ticker: {
       label: 'ĐIỆN TÍN MỚI',
       items: [
+        'ĐẠT DANH HIỆU HONORABLE STUDENT OF TRIMESTER (SUMMER 2026) — ĐẠI HỌC FPT',
+        'ĐIỂM TUYỆT ĐỐI 10.0/10 MÔN UI/UX DESIGN · 9.3/10 MOBILE · 8.8/10 WEB DESIGN',
         'SONOTHECA MUSIC PLAYER ĐÃ PHÁT HÀNH LIVE TRÊN VERCEL',
         'ĐỒ ÁN TỐT NGHIỆP CITYFIX (SEP490) — REACT · TYPESCRIPT · ANT DESIGN',
         'HISTORICAL VR 360° & BẢN ĐỒ LEAFLET ĐÃ TRIỂN KHAI TRỰC TUYẾN',
-        '6 CHỨNG CHỈ COURSERA VỀ UX RESEARCH, SDLC & SOFTWARE DEVELOPMENT',
         'THỰC TẬP QUỐC TẾ TẠI FPT SOFTWARE MANILA, PHILIPPINES',
         'SẴN SÀNG CHO VỊ TRÍ INTERN / FULL-TIME: BA · FRONTEND · UI/UX',
       ],
@@ -107,6 +110,12 @@ export const EDITIONS = {
       dispatchesCode: 'WIRE',
       dispatches: [
         {
+          date: '10/2026',
+          tag: 'HONOR',
+          title: 'Honorable Student of Trimester (Summer 2026)',
+          body: 'Đạt giấy khen Sinh viên Giỏi Học kỳ Summer 2026 của Đại học FPT (QĐ 1394/QĐ-ĐHFPT) với điểm UI/UX Design 10.0/10, Mobile 9.3/10.',
+        },
+        {
           date: '12/2026',
           tag: 'DEPLOYED',
           title: 'Phát hành Sonotheca Music Player trên Vercel',
@@ -116,13 +125,7 @@ export const EDITIONS = {
           date: '09–12/2026',
           tag: 'CAPSTONE',
           title: 'Đóng góp giao diện đồ án tốt nghiệp CityFix (SEP490)',
-          body: 'Tham gia hoàn thiện & tối ưu UI cho nền tảng phản ánh sự cố đô thị (React + TypeScript + Ant Design + React Native).',
-        },
-        {
-          date: '09–11/2025',
-          tag: 'MANILA, PH',
-          title: 'Thực tập quốc tế tại FPT Software Philippines',
-          body: 'Tiếp cận quy trình phát triển phần mềm thực tế theo Agile/Scrum và giao tiếp tiếng Anh trong môi trường đa văn hóa.',
+          body: 'Tham gia hoàn thiện & tối ưu UI cho nền tảng phản ánh sự cố hạ tầng đô thị (React + TypeScript + Ant Design + React Native).',
         },
       ],
       quote:
@@ -521,9 +524,41 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
         'Cẩn trọng với từng chi tiết: nền tảng kiểm thử QA và SQL giúp bắt sớm lỗi logic cũng như sai lệch giao diện.',
         'Sẵn sàng cho môi trường quốc tế: đã trải nghiệm học tập tại Malaysia và thực tập tại FPT Software Philippines.',
       ],
+      achievements: {
+        title: 'Thành Tựu & Hồ Sơ Học Thuật',
+        code: 'HONORS',
+        awardTitle: 'Honorable Student of Trimester — Summer 2026',
+        awardSub: 'Giấy khen Trường Đại học FPT • QĐ số 1394/QĐ-ĐHFPT (28/10/2026) • MSSV: SE181957',
+        highlights: [
+          { name: 'UI/UX Design (WDU203c)', score: '10.0 / 10' },
+          { name: 'Mobile Programming (PRM393)', score: '9.3 / 10' },
+          { name: 'Tiếng Nhật A1.1 & A1.2 (JPD)', score: '9.2 & 9.3' },
+          { name: 'Web Design (WED201c)', score: '8.8 / 10' },
+          { name: 'Entrepreneurship 1 & 2 (EXE)', score: '8.5 & 8.3' },
+          { name: 'React Frontend (FER202) & Web Project', score: '8.0 & 8.1' },
+        ],
+        viewPdfLabel: 'Xem PDF',
+        downloadPdfLabel: 'Tải PDF ↓',
+        pdfs: [
+          {
+            id: 'honorable-student',
+            title: 'Giấy Khen Honorable Student (Summer 2026)',
+            meta: 'Certificate of Merit • FPT University • PDF',
+            url: '/docs/honorable-student-summer-2026.pdf',
+            filename: 'TruongThiKimLy_HonorableStudent_Summer2026.pdf',
+          },
+          {
+            id: 'academic-transcript',
+            title: 'Bảng Điểm Học Tập Chính Thức (SE181957)',
+            meta: 'Academic Transcript • 3 Trang • PDF',
+            url: '/docs/academic-transcript-se181957.pdf',
+            filename: 'TruongThiKimLy_AcademicTranscript_SE181957.pdf',
+          },
+        ],
+      },
       certificatesTitle: 'Chứng Chỉ Coursera Đã Đạt',
       certificatesCode: '6 CERTS',
-      certificatesLinkLabel: 'Xem kho chứng chỉ PDF ↗',
+      certificatesLinkLabel: 'Mở kho chứng chỉ PDF trên GitHub ↗',
       certificates: [
         'User Experience Research and Design',
         'Software Development Lifecycle (SDLC)',
@@ -597,9 +632,9 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
       wordmark: 'The Lys Chronicle',
       motto: '“Clarifying business needs, crafting thoughtful interfaces with an eye for detail.”',
       leftEarLabel: 'Open To Work',
-      leftEarText: 'Seeking Intern / Full-time Roles in Ho Chi Minh City',
+      leftEarLines: ['Intern / Full-time', 'in Ho Chi Minh City'],
       rightEarLabel: 'Editor & Author',
-      rightEarText: 'Truong Thi Kim Ly • Lys / Roxanne',
+      rightEarLines: ['Truong Thi Kim Ly', 'Lys · Roxanne'],
       datelineLeft: 'THU DUC, HO CHI MINH CITY — 2026 PORTFOLIO EDITION',
       datelineCenter: 'PASTEL ROSE EDITION • FPT UNIVERSITY SE',
       datelineRight: 'BA CHUC, AN GIANG → SAIGON • AQUARIUS',
@@ -614,10 +649,11 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
     ticker: {
       label: 'EXTRA WIRE',
       items: [
+        'AWARDED HONORABLE STUDENT OF TRIMESTER (SUMMER 2026) — FPT UNIVERSITY',
+        'PERFECT 10.0/10 IN UI/UX DESIGN · 9.3/10 MOBILE · 8.8/10 WEB DESIGN',
         'SONOTHECA OFFLINE MUSIC PLAYER NOW LIVE ON VERCEL',
         'CITYFIX SEP490 CAPSTONE — REACT · TYPESCRIPT · ANT DESIGN',
         'HISTORICAL VR 360° & LEAFLET MAP DEPLOYED ONLINE',
-        '6 COURSERA CREDENTIALS IN UX RESEARCH, SDLC & SOFTWARE DEV',
         'INTERNATIONAL INTERNSHIP ALUMNA — FPT SOFTWARE MANILA',
         'OPEN FOR INTERN / FULL-TIME ROLES: BA · FRONTEND · UI/UX',
       ],
@@ -655,6 +691,12 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
       dispatchesCode: 'WIRE',
       dispatches: [
         {
+          date: 'OCT 2026',
+          tag: 'HONOR',
+          title: 'Honorable Student of Trimester (Summer 2026)',
+          body: 'Awarded Certificate of Merit by FPT University (Decision 1394/QD-DHFPT) with 10.0/10 in UI/UX Design and 9.3/10 in Mobile Programming.',
+        },
+        {
           date: 'DEC 2026',
           tag: 'DEPLOYED',
           title: 'Shipped Sonotheca Music Player on Vercel',
@@ -664,13 +706,7 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
           date: 'SEP–DEC 2026',
           tag: 'CAPSTONE',
           title: 'Contributed UI Polish to CityFix (SEP490)',
-          body: 'Delivered UI fixes and pull requests on an urban issue reporting monorepo built with React, TypeScript, Ant Design, and React Native.',
-        },
-        {
-          date: 'SEP–NOV 2025',
-          tag: 'MANILA, PH',
-          title: 'International Internship at FPT Software',
-          body: 'Gained firsthand exposure to enterprise Agile/Scrum workflows and multicultural teamwork in Manila, Philippines.',
+          body: 'Delivered UI fixes and pull requests on an urban infrastructure issue reporting monorepo built with React, TypeScript, Ant Design, and React Native.',
         },
       ],
       quote:
@@ -1069,9 +1105,41 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
         'Detail-driven quality: QA and SQL testing habits help catch logic gaps and UI regressions early.',
         'Global adaptability: strengthened through international programs in Malaysia and the Philippines.',
       ],
+      achievements: {
+        title: 'Honors & Academic Record',
+        code: 'HONORS',
+        awardTitle: 'Honorable Student of Trimester — Summer 2026',
+        awardSub: 'FPT University Certificate of Merit • Decision No. 1394/QD-DHFPT (Oct 28, 2026) • SE181957',
+        highlights: [
+          { name: 'UI/UX Design (WDU203c)', score: '10.0 / 10' },
+          { name: 'Mobile Programming (PRM393)', score: '9.3 / 10' },
+          { name: 'Elementary Japanese A1.1 & A1.2', score: '9.2 & 9.3' },
+          { name: 'Web Design (WED201c)', score: '8.8 / 10' },
+          { name: 'Entrepreneurship 1 & 2 (EXE)', score: '8.5 & 8.3' },
+          { name: 'React Frontend (FER202) & Web Project', score: '8.0 & 8.1' },
+        ],
+        viewPdfLabel: 'View PDF',
+        downloadPdfLabel: 'Download ↓',
+        pdfs: [
+          {
+            id: 'honorable-student',
+            title: 'Certificate of Merit — Honorable Student (Summer 2026)',
+            meta: 'Official Award • FPT University • PDF',
+            url: '/docs/honorable-student-summer-2026.pdf',
+            filename: 'TruongThiKimLy_HonorableStudent_Summer2026.pdf',
+          },
+          {
+            id: 'academic-transcript',
+            title: 'Official Academic Transcript (SE181957)',
+            meta: 'FPT University Transcript • 3 Pages • PDF',
+            url: '/docs/academic-transcript-se181957.pdf',
+            filename: 'TruongThiKimLy_AcademicTranscript_SE181957.pdf',
+          },
+        ],
+      },
       certificatesTitle: 'Coursera Certificates',
       certificatesCode: '6 CERTS',
-      certificatesLinkLabel: 'View Certificate Archive ↗',
+      certificatesLinkLabel: 'Open Coursera PDF Archive on GitHub ↗',
       certificates: [
         'User Experience Research and Design',
         'Software Development Lifecycle (SDLC)',
@@ -1129,3 +1197,5 @@ WHERE o.order_state = 'COMPLETED' AND b.status <> 'SOLD';`,
     },
   },
 };
+
+export const EDITIONS = protectTypographyTree(RAW_EDITIONS);
