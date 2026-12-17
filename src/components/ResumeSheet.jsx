@@ -23,23 +23,30 @@ const ResumeSheet = forwardRef(function ResumeSheet({ cv, paperStyle }, ref) {
           <div className="cv-identity">
             <h1 className="cv-name">{cv.name}</h1>
             <div className="cv-role-headline">{cv.headline}</div>
-            <div className="cv-contact-strip">
-              {cv.contacts.map((item, idx) => (
-                <span key={item.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  {idx > 0 && <span className="cv-contact-sep">•</span>}
-                  {item.href ? (
-                    <a
-                      className="cv-inline-link"
-                      href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+            <div className="cv-contact-rows">
+              {[cv.contacts.info, cv.contacts.links].map((row, rowIdx) => (
+                <div className="cv-contact-strip" key={rowIdx}>
+                  {row.map((item, idx) => (
+                    <span
+                      key={item.label}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap' }}
                     >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <span>{item.label}</span>
-                  )}
-                </span>
+                      {idx > 0 && <span className="cv-contact-sep">•</span>}
+                      {item.href ? (
+                        <a
+                          className="cv-inline-link"
+                          href={item.href}
+                          target={item.href.startsWith('tel:') ? undefined : '_blank'}
+                          rel={item.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <span>{item.label}</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
@@ -79,7 +86,7 @@ const ResumeSheet = forwardRef(function ResumeSheet({ cv, paperStyle }, ref) {
                               className="cv-entry-link"
                               href={lk.href}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                             >
                               {lk.label}
                             </a>

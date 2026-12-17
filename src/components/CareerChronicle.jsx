@@ -30,11 +30,31 @@ export default function CareerChronicle({ edition }) {
                 <span className="chronicle-period">{entry.period}</span>
               </div>
               <div className="chronicle-org">{entry.org}</div>
-              <ul className="chronicle-points">
-                {entry.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <div className={entry.photo ? 'chronicle-entry-with-photo' : undefined}>
+                <ul className="chronicle-points">
+                  {entry.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                {entry.photo && (
+                  <figure className="chronicle-photo-figure has-vintage-tape">
+                    <span className="vintage-tape" aria-hidden="true" />
+                    <div className="chronicle-photo-wrap vintage-photo-stage">
+                      <img
+                        src={entry.photo}
+                        alt={entry.photoCaption || entry.org}
+                        className="editorial-photo chronicle-photo-img"
+                        loading="lazy"
+                      />
+                    </div>
+                    {entry.photoCaption && (
+                      <figcaption className="chronicle-photo-caption">
+                        {entry.photoCaption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </div>
             </article>
           ))}
         </div>
@@ -60,9 +80,31 @@ export default function CareerChronicle({ edition }) {
               <span>{chronicleSection.educationTitle}</span>
               <span style={{ color: 'var(--paper-rose-deep)' }}>NOTE</span>
             </h3>
-            <p className="dispatch-body" style={{ fontSize: '0.9rem' }}>
-              {chronicleSection.educationBody}
-            </p>
+            {chronicleSection.personalPhoto && (
+              <figure className="personal-heritage-figure has-vintage-tape">
+                <span className="vintage-tape" aria-hidden="true" />
+                <div className="personal-heritage-wrap vintage-photo-stage">
+                  <img
+                    src={chronicleSection.personalPhoto}
+                    alt={chronicleSection.personalPhotoCaption || chronicleSection.educationTitle}
+                    className="editorial-photo personal-heritage-img"
+                    loading="lazy"
+                  />
+                </div>
+                {chronicleSection.personalPhotoCaption && (
+                  <figcaption className="chronicle-photo-caption">
+                    {chronicleSection.personalPhotoCaption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+            <div className="personal-note-paragraphs">
+              {chronicleSection.educationLines.map((line) => (
+                <p className="dispatch-body" style={{ fontSize: '0.9rem' }} key={line}>
+                  {line}
+                </p>
+              ))}
+            </div>
           </div>
         </aside>
       </div>
@@ -108,6 +150,16 @@ export default function CareerChronicle({ edition }) {
                   <a
                     className="press-btn"
                     href={pdf.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: 'none' }}
+                    title={isVi ? 'Mở PDF ở tab mới' : 'Open PDF in new tab'}
+                  >
+                    ↗
+                  </a>
+                  <a
+                    className="press-btn"
+                    href={pdf.url}
                     download={pdf.filename}
                     style={{ textDecoration: 'none' }}
                   >
@@ -140,7 +192,7 @@ export default function CareerChronicle({ edition }) {
               className="btn-outline"
               href={PROFILE_CONFIG.certificatesUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{ width: '100%', justifyContent: 'center' }}
             >
               {chronicleSection.certificatesLinkLabel}

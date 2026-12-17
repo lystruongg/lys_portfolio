@@ -20,7 +20,7 @@ export const RESUME_STUDIO_UI = {
     roleLabel: 'Vị trí ứng tuyển',
     langLabel: 'Ngôn ngữ',
     paperLabel: 'Màu nền giấy',
-    paperRose: 'Pastel Rose',
+    paperRose: 'Giấy Hồng Nhạt',
     paperWhite: 'Trắng Tiết Kiệm Mực',
     downloadPdf: 'Tải PDF (1 Trang A4)',
     downloadPng: 'Tải Ảnh PNG',
@@ -36,7 +36,7 @@ export const RESUME_STUDIO_UI = {
     roleLabel: 'Role Track',
     langLabel: 'Language',
     paperLabel: 'Paper Background',
-    paperRose: 'Pastel Rose',
+    paperRose: 'Blush Rose',
     paperWhite: 'Crisp White',
     downloadPdf: 'Download PDF (1-Page A4)',
     downloadPng: 'Download PNG',
@@ -49,20 +49,30 @@ export const RESUME_STUDIO_UI = {
 };
 
 const CONTACTS = {
-  vi: [
-    { label: 'truongly439@gmail.com', href: 'mailto:truongly439@gmail.com' },
-    { label: '0378 052 785', href: 'tel:+84378052785' },
-    { label: 'Thủ Đức, TP.HCM', href: null },
-    { label: 'github.com/lystruongg', href: 'https://github.com/lystruongg' },
-    { label: 'linkedin.com/in/lys-trương-374780276', href: 'https://www.linkedin.com/in/lys-trương-374780276' },
-  ],
-  en: [
-    { label: 'truongly439@gmail.com', href: 'mailto:truongly439@gmail.com' },
-    { label: '+84 378 052 785', href: 'tel:+84378052785' },
-    { label: 'Thu Duc, HCMC', href: null },
-    { label: 'github.com/lystruongg', href: 'https://github.com/lystruongg' },
-    { label: 'linkedin.com/in/lys-trương-374780276', href: 'https://www.linkedin.com/in/lys-trương-374780276' },
-  ],
+  vi: {
+    info: [
+      { label: 'truongly439@gmail.com', href: 'mailto:truongly439@gmail.com' },
+      { label: '0378 052 785', href: 'tel:+84378052785' },
+      { label: 'Thủ Đức, TP.HCM', href: null },
+    ],
+    links: [
+      { label: 'Portfolio: lys-portfolio-phi.vercel.app', href: 'https://lys-portfolio-phi.vercel.app/' },
+      { label: 'github.com/lystruongg', href: 'https://github.com/lystruongg' },
+      { label: 'linkedin.com/in/lys-trương-374780276', href: 'https://www.linkedin.com/in/lys-trương-374780276' },
+    ],
+  },
+  en: {
+    info: [
+      { label: 'truongly439@gmail.com', href: 'mailto:truongly439@gmail.com' },
+      { label: '+84 378 052 785', href: 'tel:+84378052785' },
+      { label: 'Thu Duc, HCMC', href: null },
+    ],
+    links: [
+      { label: 'Portfolio: lys-portfolio-phi.vercel.app', href: 'https://lys-portfolio-phi.vercel.app/' },
+      { label: 'github.com/lystruongg', href: 'https://github.com/lystruongg' },
+      { label: 'linkedin.com/in/lys-trương-374780276', href: 'https://www.linkedin.com/in/lys-trương-374780276' },
+    ],
+  },
 };
 
 const SHARED_EXPERIENCE = {
@@ -158,7 +168,8 @@ const RAW_RESUME_DATA = {
           period: '09/2026 – 12/2026',
           meta: 'React · TypeScript · Vite · Ant Design · Redux Toolkit · React Native · STOMP',
           links: [
-            { label: 'GitHub Repo ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
+            { label: 'cityfix.cloud ↗', href: 'https://cityfix.cloud' },
+            { label: 'GitHub ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
           ],
           bullets: [
             'Tham gia hệ sinh thái Monorepo gồm Mobile App phản ánh sự cố đô thị và Web Admin cập nhật thời gian thực.',
@@ -179,6 +190,18 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
+          title: 'BookSoul — Nền Tảng Mua Bán & Trao Đổi Sách Cũ (Môn EXE101/201)',
+          period: '02/2026 – Hiện tại',
+          meta: 'Entrepreneurship (EXE) · Requirement Analysis · User Stories · Postman API · SQL',
+          links: [
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
+          ],
+          bullets: [
+            'Đồng phát triển dự án khởi nghiệp môn EXE kết nối sinh viên mua bán và trao đổi sách cũ trực tuyến.',
+            'Thu thập yêu cầu người dùng, lập kế hoạch tính năng, kiểm thử API bằng Postman và đối chiếu dữ liệu SQL.',
+          ],
+        },
+        {
           title: 'SWP391 — Hệ Thống Đặt Lịch Khám & Theo Dõi Điều Trị HIV',
           period: '05/2025 – 07/2025',
           meta: 'React · Ant Design · Tailwind · Redux Toolkit · Recharts · Draw.io · Figma',
@@ -186,8 +209,7 @@ const RAW_RESUME_DATA = {
             { label: 'GitHub Repo ↗', href: 'https://github.com/lystruong/swphivproject' },
           ],
           bullets: [
-            'Phân tích yêu cầu đa vai trò, thiết kế sơ đồ User Flow và soạn thảo tài liệu đặc tả chức năng.',
-            'Thực hiện kiểm thử chức năng, giao diện (UI/UX) và tích hợp; phối hợp đội dev xử lý lỗi qua issue tracker.',
+            'Phân tích yêu cầu đa vai trò, vẽ User Flow/đặc tả chức năng và thực hiện kiểm thử UI/UX, tích hợp cùng đội dev.',
           ],
         },
       ],
@@ -230,7 +252,8 @@ const RAW_RESUME_DATA = {
           period: 'Sep – Dec 2026',
           meta: 'React · TypeScript · Vite · Ant Design · Redux Toolkit · React Native · STOMP',
           links: [
-            { label: 'GitHub Repo ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
+            { label: 'cityfix.cloud ↗', href: 'https://cityfix.cloud' },
+            { label: 'GitHub ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
           ],
           bullets: [
             'Contributed to a TypeScript monorepo pairing a React Native citizen app with a real-time React admin dashboard.',
@@ -251,6 +274,18 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
+          title: 'BookSoul — Used Book Trading Platform (EXE101/201 Course)',
+          period: 'Feb 2026 – Present',
+          meta: 'Entrepreneurship (EXE) · Requirement Analysis · User Stories · Postman API · SQL',
+          links: [
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
+          ],
+          bullets: [
+            'Co-developed an Experiential Entrepreneurship web platform enabling students to trade used books online.',
+            'Gathered user requirements, planned features, tested APIs via Postman, and verified SQL database records.',
+          ],
+        },
+        {
           title: 'SWP391 — HIV Appointment & Treatment Tracking System',
           period: 'May – Jul 2025',
           meta: 'React · Ant Design · Tailwind · Redux Toolkit · Recharts · Draw.io · Figma',
@@ -258,8 +293,7 @@ const RAW_RESUME_DATA = {
             { label: 'GitHub Repo ↗', href: 'https://github.com/lystruong/swphivproject' },
           ],
           bullets: [
-            'Analyzed multi-role requirements, mapped User Flows, and authored functional documentation.',
-            'Executed manual functional, UI/UX, and integration testing alongside developers via issue tracking.',
+            'Analyzed multi-role requirements, mapped User Flows/specs, and ran functional, UI/UX, and integration QA with devs.',
           ],
         },
       ],
@@ -325,14 +359,14 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
-          title: 'Nền Tảng Mua Bán & Trao Đổi Sách Cũ Sinh Viên',
+          title: 'BookSoul — Nền Tảng Mua Bán & Trao Đổi Sách Cũ (Môn EXE101/201)',
           period: '02/2026 – Hiện tại',
-          meta: 'Requirement Gathering · User Stories · Postman API · SQL Verification',
+          meta: 'Entrepreneurship (EXE) · Requirement Gathering · User Stories · Postman · SQL',
           links: [
-            { label: 'github.com/lystruongg ↗', href: 'https://github.com/lystruongg' },
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
           ],
           bullets: [
-            'Thu thập nhu cầu người dùng, viết User Stories và hỗ trợ lập kế hoạch tính năng cho nhóm phát triển.',
+            'Thu thập nhu cầu sinh viên cho dự án khởi nghiệp EXE, viết User Stories và hỗ trợ lập kế hoạch tính năng.',
             'Viết Test Case từ User Stories, kiểm thử API bằng Postman và truy vấn SQL xác minh toàn vẹn dữ liệu.',
           ],
         },
@@ -407,14 +441,14 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
-          title: 'Used Book Trading Platform for University Students',
+          title: 'BookSoul — Used Book Trading Platform (EXE101/201 Course)',
           period: 'Feb 2026 – Present',
-          meta: 'Requirement Gathering · User Stories · Postman API · SQL Verification',
+          meta: 'Entrepreneurship (EXE) · Requirement Gathering · User Stories · Postman · SQL',
           links: [
-            { label: 'github.com/lystruongg ↗', href: 'https://github.com/lystruongg' },
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
           ],
           bullets: [
-            'Elicited student user needs, wrote structured User Stories, and assisted iterative feature planning.',
+            'Elicited student needs for an EXE entrepreneurship venture, authored User Stories, and planned features.',
             'Validated endpoints via Postman, verified database accuracy with SQL queries, and ran regression QA.',
           ],
         },
@@ -485,7 +519,8 @@ const RAW_RESUME_DATA = {
           period: '09/2026 – 12/2026',
           meta: 'React · TypeScript · Vite · Ant Design · Redux Toolkit · React Native',
           links: [
-            { label: 'GitHub Repo ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
+            { label: 'cityfix.cloud ↗', href: 'https://cityfix.cloud' },
+            { label: 'GitHub ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
           ],
           bullets: [
             'Đóng góp rà soát và tinh chỉnh UI/UX trên Monorepo gồm Web Admin Dashboard và ứng dụng di động.',
@@ -506,15 +541,14 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
-          title: 'Bộ 2 Web Game Tương Tác (Bomb Defusal Quiz & Crossword)',
-          period: '08/2026 – 09/2026',
-          meta: 'React · Vite · Tailwind CSS · Custom CSS · canvas-confetti · Vercel',
+          title: 'BookSoul — Nền Tảng Mua Bán & Trao Đổi Sách Cũ (Môn EXE101/201)',
+          period: '02/2026 – Hiện tại',
+          meta: 'Entrepreneurship (EXE) · Web Platform · User Flow · UI/UX Review · QA',
           links: [
-            { label: 'Bomb Game ↗', href: 'https://bomb-game-alpha.vercel.app' },
-            { label: 'Crossword ↗', href: 'https://word-game-phi-beige.vercel.app' },
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
           ],
           bullets: [
-            'Tự thiết kế & lập trình 2 web game học tập với phản hồi tức thì, bộ đếm ngược và hiệu ứng tương tác.',
+            'Đồng xây dựng nền tảng sách cũ trực tuyến môn EXE, tham gia phân tích hành trình người dùng và rà soát UI/UX.',
           ],
         },
       ],
@@ -570,7 +604,8 @@ const RAW_RESUME_DATA = {
           period: 'Sep – Dec 2026',
           meta: 'React · TypeScript · Vite · Ant Design · Redux Toolkit · React Native',
           links: [
-            { label: 'GitHub Repo ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
+            { label: 'cityfix.cloud ↗', href: 'https://cityfix.cloud' },
+            { label: 'GitHub ↗', href: 'https://github.com/sep490-capstone-project/cityFix-FrontEnd' },
           ],
           bullets: [
             'Audited and polished UI/UX components across a TypeScript monorepo (React web dashboard & mobile app).',
@@ -591,15 +626,14 @@ const RAW_RESUME_DATA = {
           ],
         },
         {
-          title: 'Interactive Web Games (Bomb Defusal Quiz & Crossword)',
-          period: 'Aug – Sep 2026',
-          meta: 'React · Vite · Tailwind CSS · Custom CSS · canvas-confetti · Vercel',
+          title: 'BookSoul — Used Book Trading Platform (EXE101/201 Course)',
+          period: 'Feb 2026 – Present',
+          meta: 'Entrepreneurship (EXE) · Web Platform · User Flows · UI/UX Review · QA',
           links: [
-            { label: 'Bomb Game ↗', href: 'https://bomb-game-alpha.vercel.app' },
-            { label: 'Crossword ↗', href: 'https://word-game-phi-beige.vercel.app' },
+            { label: 'booksoul.io.vn ↗', href: 'https://booksoul.io.vn/' },
           ],
           bullets: [
-            'Designed and coded two responsive browser learning games with instant state feedback and animations.',
+            'Co-built an online student book-trading venture for EXE, refining user flows and web interface quality.',
           ],
         },
       ],

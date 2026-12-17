@@ -21,6 +21,8 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
 
   if (!project) return null;
 
+  const mediaType = project.mediaType || 'engraving';
+
   return createPortal(
     <div
       className="modal-backdrop"
@@ -52,10 +54,38 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
         <p className="modal-subtitle">{project.subtitle}</p>
 
         <figure className="plate-figure" style={{ marginBottom: '1rem' }}>
-          <div className="plate-image-wrap">
-            <img className="plate-image" src={project.image} alt={project.title} />
+          {mediaType === 'screenshot' && (
+            <div className="browser-plate-chrome" aria-hidden="true">
+              <span className="chrome-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="chrome-slug">{project.browserSlug || project.issue}</span>
+            </div>
+          )}
+          <div className={`plate-image-wrap is-modal-${mediaType}`}>
+            <img
+              className={`modal-media-img is-${mediaType}`}
+              src={project.image}
+              alt={project.title}
+            />
           </div>
         </figure>
+
+        {project.videoUrl && (
+          <div className="modal-video-box">
+            <div className="modal-video-label">▶ {project.videoTitle || 'Project Video Reel'}</div>
+            <video
+              className="modal-video-player"
+              controls
+              playsInline
+              preload="metadata"
+              poster={project.image}
+              src={project.videoUrl}
+            />
+          </div>
+        )}
 
         <div className="project-metrics-strip">
           {project.metrics.map((metric) => (
@@ -105,7 +135,7 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
 
         <div className="lead-actions" style={{ marginTop: '1rem' }}>
           {project.liveUrl && (
-            <a className="btn-ink" href={project.liveUrl} target="_blank" rel="noreferrer">
+            <a className="btn-ink" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
               ↗ {modalCopy.visitLive}
             </a>
           )}
@@ -113,7 +143,7 @@ export default function ArticleModal({ project, modalCopy, onClose }) {
             className={project.liveUrl ? 'btn-outline' : 'btn-ink'}
             href={project.repoUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             ⌘ {modalCopy.viewRepo}
           </a>

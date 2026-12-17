@@ -15,7 +15,7 @@ import ColophonFooter from './components/ColophonFooter';
 function FleuronDivider() {
   return (
     <div className="fleuron-divider" aria-hidden="true">
-      <span className="fleuron-glyph">✦ ❦ ✦</span>
+      <span className="fleuron-glyph">◆ ❦ ◆</span>
     </div>
   );
 }
@@ -74,6 +74,10 @@ export default function App() {
 
       <div className="desk-stage">
         <main className="broadsheet-page">
+          <span className="press-crop-mark is-tl no-print" aria-hidden="true" />
+          <span className="press-crop-mark is-tr no-print" aria-hidden="true" />
+          <span className="press-crop-mark is-bl no-print" aria-hidden="true" />
+          <span className="press-crop-mark is-br no-print" aria-hidden="true" />
           <Masthead
             edition={edition}
             lang={lang}

@@ -53,7 +53,7 @@ export default function PdfViewerModal({ doc, isVi, onClose }) {
               className="btn-outline"
               href={doc.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{ padding: '0.45rem 0.85rem', fontSize: '0.72rem' }}
             >
               ↗ {isVi ? 'Mở Tab Mới' : 'New Tab'}

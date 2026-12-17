@@ -126,7 +126,7 @@ export default function Masthead({
                 fontFamily="IBM Plex Mono, monospace"
               >
                 <textPath href="#sealBottomArc" startOffset="50%" textAnchor="middle">
-                  PASTEL ROSE EDITION
+                  SAIGON • PORTFOLIO
                 </textPath>
               </text>
 
@@ -170,7 +170,15 @@ export default function Masthead({
           </div>
           <div className="masthead-overline">{masthead.overline}</div>
           <h1 className="masthead-wordmark">{masthead.wordmark}</h1>
-          <p className="masthead-motto">{masthead.motto}</p>
+          <div className="masthead-motto-row">
+            <span className="motto-ornament" aria-hidden="true">
+              ❧
+            </span>
+            <p className="masthead-motto">{masthead.motto}</p>
+            <span className="motto-ornament is-flipped" aria-hidden="true">
+              ❧
+            </span>
+          </div>
         </div>
 
         <aside className="masthead-ear" aria-label={masthead.rightEarLabel}>
